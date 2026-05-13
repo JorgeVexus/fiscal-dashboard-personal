@@ -4,7 +4,7 @@ Dashboard personal fiscal y administrativo para registrar ingresos freelance, cl
 
 ## Local setup
 
-1. Copy `.env.example` to `.env`.
+1. Copy `.env.local.example` to `.env`.
 2. Run `npm install`.
 3. Run `npm run db:push`.
 4. Run `npm run db:seed`.
@@ -15,7 +15,9 @@ Dashboard personal fiscal y administrativo para registrar ingresos freelance, cl
 
 - Use Vercel Hobby for hosting.
 - Use Neon free tier for Postgres.
-- Set `DATABASE_URL` to the Neon connection string.
+- Set `DATABASE_URL` in Vercel to the Neon pooled connection string.
+- Vercel builds run `prisma db push` automatically when `DATABASE_URL` is configured, so the first deploy can create the tables.
+- For manual production schema sync, run `npm run db:push:prod` locally with the same production `DATABASE_URL`.
 - Add Google OAuth and `ALLOWED_EMAIL` before making the app public.
 - Add Vercel Blob token before real file uploads.
 
