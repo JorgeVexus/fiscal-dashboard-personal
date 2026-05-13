@@ -53,7 +53,7 @@ async function main() {
       userId: user.id,
       clientId: acme.id,
       name: "Sitio corporativo",
-      description: "Rediseño y migracion a Next.js.",
+      description: "Rediseno y migracion a Next.js.",
       status: "active",
       currency: "MXN",
       totalAmount: 68000,
